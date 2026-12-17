@@ -1,0 +1,80 @@
+# Production stack for KIRIMIN tuned for GCP Always Free e2-micro (1 GB RAM + 2 GB swap).
+# Usage on VM:
+#   cp .env.gcp.example .env.gcp
+#   # Edit .env.gcp (set APP_URL and strong DB passwords)
+#   docker compose -f compose.gcp-free.yaml --env-file .env.gcp up -d --build
+
+name: kirimin
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: docker/gcp/Dockerfile
+    restart: unless-stopped
+    ports:
+      - "${APP_BIND:-0.0.0.0}:${APP_PORT:-80}:80"
+    environment:
+      APP_NAME: ${APP_NAME:-KIRIMIN}
+      APP_URL: ${APP_URL:-http://localhost}
+      APP_ENV: production
+      APP_DEBUG: "false"
+      PROJECTSEND_EDITION: community
+
+      DB_CONNECTION: mysql
+      DB_HOST: db
+      DB_PORT: "3306"
+      DB_DATABASE: ${DB_DATABASE:-kirimin}
+      DB_USERNAME: ${DB_USERNAME:-kirimin}
+      DB_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in .env.gcp}
+
+      REDIS_HOST: redis
+      CACHE_STORE: redis
+      SESSION_DRIVER: redis
+      QUEUE_CONNECTION: redis
+
+      TRUSTED_PROXIES: ${TRUSTED_PROXIES:-*}
+    volumes:
+      - storage:/var/www/html/storage
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_started
+    mem_limit: 512m
+
+  db:
+    image: mysql:8.4
+    restart: unless-stopped
+    # Tuned for 1 GB RAM VM: disable performance_schema and cap InnoDB buffer pool.
+    command:
+      - --performance-schema=OFF
+      - --innodb-buffer-pool-size=128M
+      - --max-connections=40
+      - --mysql-native-password=OFF
+    environment:
+      MYSQL_DATABASE: ${DB_DATABASE:-kirimin}
+      MYSQL_USER: ${DB_USERNAME:-kirimin}
+      MYSQL_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in .env.gcp}
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:?Set DB_ROOT_PASSWORD in .env.gcp}
+    volumes:
+      - db-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "--silent"]
+      interval: 10s
+      timeout: 5s
+      retries: 20
+    mem_limit: 420m
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    command: redis-server --maxmemory 64mb --maxmemory-policy allkeys-lru --save 60 1
+    volumes:
+      - redis-data:/data
+    mem_limit: 96m
+
+volumes:
+  storage:
+  db-data:
+  redis-data:

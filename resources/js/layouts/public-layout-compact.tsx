@@ -25,11 +25,13 @@ export default function PublicLayoutCompact({ children, title, description }: Pu
             <header className="flex items-center justify-between border-b px-4 py-2.5 md:px-8">
                 <Link href={route('home')} className="flex items-center gap-2 font-medium">
                     {branding?.logo_url ? (
-                        <BrandLogo src={branding.logo_url} darkSrc={branding.logo_dark_url} alt={name} className="size-6 object-contain" />
+                        <>
+                            <BrandLogo src={branding.logo_url} darkSrc={branding.logo_dark_url} alt={name} className="size-6 object-contain" />
+                            <span className="text-foreground text-sm font-semibold">{name}</span>
+                        </>
                     ) : (
-                        <AppLogoIcon className="text-foreground size-6" />
+                        <AppLogoIcon className="text-foreground text-xl" />
                     )}
-                    <span className="text-foreground text-sm font-semibold">{name}</span>
                 </Link>
                 <LocaleSwitcher />
             </header>

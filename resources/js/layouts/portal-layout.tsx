@@ -40,11 +40,13 @@ export default function PortalLayout({ children }: PortalLayoutProps) {
                 <div className="flex items-center gap-6">
                     <Link href={route('home')} className="flex items-center gap-2 font-medium">
                         {branding?.logo_url ? (
-                            <BrandLogo src={branding.logo_url} darkSrc={branding.logo_dark_url} alt={name} className="size-7 object-contain" />
+                            <>
+                                <BrandLogo src={branding.logo_url} darkSrc={branding.logo_dark_url} alt={name} className="size-7 object-contain" />
+                                <span className="text-foreground text-sm font-semibold">{name}</span>
+                            </>
                         ) : (
-                            <AppLogoIcon className="text-foreground size-7" />
+                            <AppLogoIcon className="text-foreground text-xl" />
                         )}
-                        <span className="text-foreground text-sm font-semibold">{name}</span>
                     </Link>
                     <nav className="flex items-center gap-4 text-sm">
                         <Link href={route('my-files.index')} className="text-muted-foreground hover:text-foreground">

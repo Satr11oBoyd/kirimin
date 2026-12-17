@@ -38,10 +38,10 @@ export default function Setup() {
 
     return (
         <AuthLayout
-            title={t('Welcome to ProjectSend')}
+            title={t('Welcome to Kirimin')}
             description={t('This installation has no administrator yet. Create the first one to get started.')}
         >
-            <Head title={t('Set up ProjectSend')} />
+            <Head title={t('Set up Kirimin')} />
 
             <form className="flex flex-col gap-6" onSubmit={submit}>
                 <div className="grid gap-6">

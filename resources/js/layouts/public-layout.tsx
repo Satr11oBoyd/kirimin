@@ -26,11 +26,13 @@ export default function PublicLayout({ children, title, description }: PublicLay
                 <div className="flex flex-col items-center gap-4">
                     <Link href={route('home')} className="flex flex-col items-center gap-2 font-medium">
                         {branding?.logo_url ? (
-                            <BrandLogo src={branding.logo_url} darkSrc={branding.logo_dark_url} alt={name} className="h-12 w-auto object-contain" />
+                            <>
+                                <BrandLogo src={branding.logo_url} darkSrc={branding.logo_dark_url} alt={name} className="h-12 w-auto object-contain" />
+                                <span className="text-foreground text-lg font-semibold">{name}</span>
+                            </>
                         ) : (
-                            <AppLogoIcon className="text-foreground h-12 w-auto" />
+                            <AppLogoIcon className="text-foreground text-4xl" />
                         )}
-                        <span className="text-foreground text-lg font-semibold">{name}</span>
                         <span className="sr-only">{title}</span>
                     </Link>
 

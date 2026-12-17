@@ -26,11 +26,13 @@ export default function PublicLayoutDrive({ children, title, description }: Publ
             <header className="flex items-center justify-between border-b border-neutral-200 px-4 py-3 md:px-8 dark:border-neutral-800">
                 <Link href={route('home')} className="flex items-center gap-2 font-medium">
                     {branding?.logo_url ? (
-                        <BrandLogo src={branding.logo_url} darkSrc={branding.logo_dark_url} alt={name} className="size-7 object-contain" />
+                        <>
+                            <BrandLogo src={branding.logo_url} darkSrc={branding.logo_dark_url} alt={name} className="size-7 object-contain" />
+                            <span className="text-sm font-medium text-neutral-800 dark:text-neutral-200">{name}</span>
+                        </>
                     ) : (
-                        <AppLogoIcon className="size-7 text-blue-600" />
+                        <AppLogoIcon className="text-xl text-blue-600" />
                     )}
-                    <span className="text-sm font-medium text-neutral-800 dark:text-neutral-200">{name}</span>
                 </Link>
                 <LocaleSwitcher />
             </header>

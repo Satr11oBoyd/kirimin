@@ -49,17 +49,19 @@ export default function PortalLayoutGallery({ children }: PortalLayoutGalleryPro
                 <div className="flex items-center gap-6">
                     <Link href={route('home')} className="flex items-center gap-2 font-medium">
                         {branding?.logo_url ? (
-                            <BrandLogo
-                                src={branding.logo_url}
-                                darkSrc={branding.logo_dark_url}
-                                alt={name}
-                                className="h-7 w-auto object-contain"
-                                darkSurface
-                            />
+                            <>
+                                <BrandLogo
+                                    src={branding.logo_url}
+                                    darkSrc={branding.logo_dark_url}
+                                    alt={name}
+                                    className="h-7 w-auto object-contain"
+                                    darkSurface
+                                />
+                                <span className="text-sm font-semibold text-white">{name}</span>
+                            </>
                         ) : (
-                            <AppLogoIcon className="h-7 w-auto text-white" />
+                            <AppLogoIcon className="text-xl text-white" />
                         )}
-                        <span className="text-sm font-semibold text-white">{name}</span>
                     </Link>
                     <nav className="flex items-center gap-4 text-sm">
                         <Link href={route('my-files.index')} className="text-white/80 hover:text-white">

@@ -1,6 +1,7 @@
 .DS_Store
 .env
 .env.backup
+.env.gcp
 .env.production
 .phpactor.json
 .phpunit.result.cache
@@ -43,6 +44,7 @@ yarn-error.log
 !/docs/api-modules.md
 !/docs/email-oauth.md
 !/docs/api-zapier.md
+!/docs/deploy-gcp-free-tier.md
 
 # ── Local-only dev TLS ──
 # mkcert certificates and the nginx config that terminates HTTPS on the
