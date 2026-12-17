@@ -1,16 +1,16 @@
 # Production stack for KIRIMIN tuned for GCP Always Free e2-micro (1 GB RAM + 2 GB swap).
+# Uses the pre-built image from GitHub Container Registry so the VM does not need to compile.
 # Usage on VM:
 #   cp .env.gcp.example .env.gcp
 #   # Edit .env.gcp (set APP_URL and strong DB passwords)
-#   docker compose -f compose.gcp-free.yaml --env-file .env.gcp up -d --build
+#   docker compose -f compose.gcp-free.yaml --env-file .env.gcp pull
+#   docker compose -f compose.gcp-free.yaml --env-file .env.gcp up -d
 
 name: kirimin
 
 services:
   app:
-    build:
-      context: .
-      dockerfile: docker/gcp/Dockerfile
+    image: ${APP_IMAGE:-ghcr.io/satr11oboyd/kirimin:latest}
     restart: unless-stopped
     ports:
       - "${APP_BIND:-0.0.0.0}:${APP_PORT:-80}:80"
