@@ -51,10 +51,6 @@ export default function AuthSimpleLayout({ children, title, description }: AuthL
                             ) : (
                                 <ProjectSendLogo className="text-foreground mb-1 h-12 w-auto" />
                             )}
-                            {/* Opt-in on the Branding screen: many logos
-                                already say the name, and would then say it
-                                twice. */}
-                            {branding?.show_site_name && <span className="text-lg font-semibold">{name}</span>}
                             <span className="sr-only">{title}</span>
                         </Link>
 
