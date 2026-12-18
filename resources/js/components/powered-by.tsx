@@ -8,5 +8,5 @@ export function PoweredBy({ className }: { className?: string }) {
         return null;
     }
 
-    return <span className={className}>&copy; {new Date().getFullYear()} KIRIMIN</span>;
+    return <span className={className}>&copy; {new Date().getFullYear()} Quest</span>;
 }

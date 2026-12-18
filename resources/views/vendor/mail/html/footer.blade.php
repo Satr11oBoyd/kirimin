@@ -19,7 +19,7 @@
 <td class="content-cell" align="center">
 {{ Illuminate\Mail\Markdown::parse($slot) }}
 @if ($mail_attribution ?? true)
-<p>&copy; {{ date('Y') }} KIRIMIN</p>
+<p>&copy; {{ date('Y') }} Quest</p>
 @endif
 </td>
 </tr>

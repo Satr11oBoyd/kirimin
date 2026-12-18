@@ -31,7 +31,7 @@ export default function PublicLayout({ children, title, description }: PublicLay
                                 <span className="text-foreground text-lg font-semibold">{name}</span>
                             </>
                         ) : (
-                            <AppLogoIcon className="text-foreground text-4xl" />
+                            <AppLogoIcon className="h-14 w-auto" />
                         )}
                         <span className="sr-only">{title}</span>
                     </Link>

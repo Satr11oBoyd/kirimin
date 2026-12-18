@@ -20,12 +20,14 @@ export default function AppLogo() {
 
     return (
         <div className="flex flex-1 items-center text-left">
-            <span className="hidden size-8 items-center justify-center text-xl font-extrabold tracking-tight uppercase select-none group-data-[collapsible=icon]:flex">
-                K
+            <span className="hidden size-8 items-center justify-center text-xl font-extrabold tracking-tight select-none group-data-[collapsible=icon]:flex">
+                Q
             </span>
-            <span className="truncate text-2xl font-extrabold tracking-tight uppercase select-none group-data-[collapsible=icon]:hidden">
-                KIRIMIN
-            </span>
+            <img
+                src="/images/quest-logo.png"
+                alt="Quest"
+                className="h-8 w-auto object-contain select-none group-data-[collapsible=icon]:hidden"
+            />
         </div>
     );
 }

@@ -92,7 +92,7 @@ RUN php artisan package:discover --ansi \
 VOLUME ["/var/www/html/storage"]
 
 ENV PROJECTSEND_IMAGE=1
-ENV APP_NAME=KIRIMIN
+ENV APP_NAME=Quest
 ENV APP_ENV=production
 ENV APP_DEBUG=false
 

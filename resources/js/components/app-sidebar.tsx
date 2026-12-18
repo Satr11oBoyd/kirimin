@@ -317,7 +317,7 @@ export function AppSidebar() {
                             href="/system/about"
                             className="text-sidebar-foreground/50 hover:text-sidebar-foreground/80 text-xs transition-colors"
                         >
-                            &copy; {new Date().getFullYear()} KIRIMIN
+                            &copy; {new Date().getFullYear()} Quest
                         </Link>
                     ) : (
                         <PoweredBy className="text-sidebar-foreground/50 hover:text-sidebar-foreground/80 text-xs transition-colors" />

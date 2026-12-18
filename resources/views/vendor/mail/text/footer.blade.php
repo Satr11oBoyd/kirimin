@@ -5,5 +5,5 @@
 {{ $slot }}
 @if ($mail_attribution ?? true)
 
-© {{ date('Y') }} KIRIMIN
+© {{ date('Y') }} Quest
 @endif

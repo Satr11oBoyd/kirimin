@@ -36,7 +36,7 @@ export default function PublicLayoutGallery({ children, title, description }: Pu
                             <span className="text-sm font-semibold tracking-wide text-white/80 uppercase">{name}</span>
                         </>
                     ) : (
-                        <AppLogoIcon className="text-4xl text-white" />
+                        <AppLogoIcon className="h-14 w-auto" />
                     )}
                 </Link>
                 <h1 className="mt-6 text-2xl font-semibold">{title}</h1>
